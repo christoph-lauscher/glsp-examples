@@ -112,14 +112,6 @@ abstract class CreateMetamodelEdgeHandler extends GModelCreateEdgeOperationHandl
         ) {
             throw new Error(`Duplicate '${this.relationType}' edge already exists from '${source.id}' to '${target.id}'.`);
         }
-        if (
-            this.relationType === ModelTypes.INTEGRATES_CAPABILITY &&
-            source.type === ModelTypes.HARD_SUSTAINABILITY_GOAL &&
-            this.modelState.index.getOutgoingEdges(source).some(edge => edge.type === ModelTypes.INTEGRATES_CAPABILITY)
-        ) {
-            throw new Error('A Hard Sustainability Goal can integrate exactly one Sustainability Capability.');
-        }
-
         return new GEdgeBuilder(GEdge)
             .type(this.relationType)
             .sourceId(source.id)

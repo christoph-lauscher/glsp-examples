@@ -154,8 +154,10 @@ export namespace ModelTypes {
         {
             id: INTEGRATES_CAPABILITY,
             label: 'Integrates Capability',
-            description: 'Hard or soft sustainability goal to a Sustainability Capability; hard goals require exactly one.',
-            sourceTypes: [HARD_SUSTAINABILITY_GOAL, SOFT_SUSTAINABILITY_GOAL],
+            description:
+                'Hard Sustainability Goal to Sustainability Capability. Each capability has exactly one ' +
+                'incoming integration; a hard goal may integrate 0..n capabilities.',
+            sourceTypes: [HARD_SUSTAINABILITY_GOAL],
             targetTypes: [SUSTAINABILITY_CAPABILITY]
         },
         {

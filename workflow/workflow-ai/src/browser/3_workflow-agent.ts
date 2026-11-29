@@ -191,8 +191,9 @@ export const SYSTEM_PROMPT = {
     Use relationship types wants_task, wants_capability, wants_goal, so_that_task, contributes_to_goal,
     so_that_soft_goal, contributes_to_soft_sustainability_goal, supports_target,
     integrates_domain_goal, integrates_capability, and contains_target. Inspect element-types
-    for valid source and target types. A Hard_Sustainability_Goal must integrate exactly one
-    Sustainability_Capability; UN Sustainable Development Goals contain targets.
+    for valid source and target types. A Hard_Sustainability_Goal may integrate zero or more
+    Sustainability_Capabilities; each Sustainability_Capability must be integrated by exactly one
+    Hard_Sustainability_Goal. UN Sustainable Development Goals contain targets.
     
     ## Instructions for your replies
     Answer brief and don't repeat the state of the diagram.

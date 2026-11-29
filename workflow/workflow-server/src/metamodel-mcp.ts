@@ -73,7 +73,9 @@ const NODE_TYPE_ENTRIES: ElementTypeEntry[] = [
             '(for example, reduce carbon emissions by 15% annually). ' +
             'Choose this over Hard Goal for measurable environmental outcomes. ' +
             'Can be WHAT or WHY; supply args.dimension as WHAT or WHY. ' +
-            'Must integrate exactly one Sustainability Capability and may support UN SDG targets.',
+            'May integrate 0..n Sustainability Capabilities; each Sustainability Capability must be ' +
+            'integrated by exactly one Hard Sustainability Goal. ' +
+            'May support UN SDG targets.',
         acceptsText: true
     },
     {
@@ -92,7 +94,7 @@ const NODE_TYPE_ENTRIES: ElementTypeEntry[] = [
         label: 'UN Sustainable Development Goal',
         description:
             'One of the 17 official United Nations Sustainable Development Goals. ' +
-            'Use only when the story is explicitly aligned to a named UN SDG. ' +
+            'Add when the story meaningfully aligns to the goal, including when alignment is implied by context. ' +
             'It contains the specific UN SDG targets used to assess alignment.'
     },
     {
@@ -100,7 +102,8 @@ const NODE_TYPE_ENTRIES: ElementTypeEntry[] = [
         label: 'UN Sustainable Development Goal Target',
         description:
             'A specific official target belonging to a UN Sustainable Development Goal. ' +
-            'Use it to identify the intended sustainability outcome. ' +
+            'Infer and add a specific target when the context supports it; ' +
+            'use it to identify the intended sustainability outcome. ' +
             'Set args.level to Strong (direct measurable impact), Moderate (indirect benefit), or Indirect (peripheral support).'
     },
     {

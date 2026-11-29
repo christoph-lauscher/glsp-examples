@@ -42,8 +42,10 @@ Use the relationship types wants_task, wants_capability, wants_goal, so_that_tas
 contributes_to_goal,
 so_that_soft_goal, contributes_to_soft_sustainability_goal, supports_target,
 integrates_domain_goal, integrates_capability, and contains_target. Use element-types
-to inspect their valid source and target types. A Hard_Sustainability_Goal must integrate
-exactly one Sustainability_Capability. UN Sustainable Development Goals contain targets.
+to inspect their valid source and target types. A Hard_Sustainability_Goal may integrate zero
+or more Sustainability_Capabilities; each Sustainability_Capability must be integrated by exactly
+one Hard_Sustainability_Goal. Infer applicable UN Sustainable Development Goals and specific
+targets from context; UN Sustainable Development Goals contain targets.
 
 ## Obtaining the diagram state
 Use the GLSP MCP tools to inspect and modify the open diagram. Use "diagram-model" for the full model,
