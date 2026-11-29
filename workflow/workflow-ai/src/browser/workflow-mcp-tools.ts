@@ -56,6 +56,12 @@ non-sustainability outcomes. Use UN goal and target nodes only for alignment to 
 For create-nodes, pass nodes with elementTypeId, position: { x, y }, and optional text and args fields.
 Use text for the editable name of a named node; use args.dimension for dimensions and args.level for a UN SDG target.
 For create-edges, pass edges with elementTypeId, sourceElementId, and targetElementId.
+Edges are directed: preserve the relationship's source-to-target direction exactly as defined by
+element-types, and never reverse an edge just to make the endpoints acceptable. If the requested
+connection cannot be made directly between the existing nodes, determine whether a meaningful
+intermediary node is needed to represent it. Create that node first, then connect it using valid,
+correctly directed relationships. Do not add arbitrary intermediary nodes or links; if no
+semantically valid connection can represent the request, explain the limitation.
 Role-to-Goal links use wants_goal. Use the exact relationship ID compatible with the ordered source
 and target types: Hard_Sustainability_Goal
 to Soft_Sustainability_Goal uses contributes_to_soft_sustainability_goal. so_that_task connects a
