@@ -20,52 +20,97 @@ import { MetamodelNode } from './metamodel-model';
 import { ModelTypes } from './util/model-types';
 
 const NODE_TYPE_ENTRIES: ElementTypeEntry[] = [
-    { id: ModelTypes.ROLE, label: 'Role', description: 'WHO dimension; has a name and may want tasks and capabilities.', acceptsText: true },
+    {
+        id: ModelTypes.ROLE,
+        label: 'Role',
+        description:
+            'The WHO: a stakeholder or actor whose perspective the story represents, ' +
+            'such as an end user, system administrator, or sustainability expert.',
+        acceptsText: true
+    },
     {
         id: ModelTypes.TASK_ENTITY,
         label: 'Task',
-        description: 'WHAT or WHY dimension; supply args.dimension as WHAT or WHY. Has a name and may contribute to goals.',
+        description:
+            'An action or activity that a role wants or that the system supports. ' +
+            'Use for a concrete step or piece of work, rather than a system ability (Capability) or an outcome (Goal). ' +
+            'Can be WHAT or WHY; supply args.dimension as WHAT or WHY.',
         acceptsText: true
     },
-    { id: ModelTypes.CAPABILITY, label: 'Capability', description: 'WHAT dimension; has a name and may support tasks and goals.', acceptsText: true },
+    {
+        id: ModelTypes.CAPABILITY,
+        label: 'Capability',
+        description:
+            'A system function or ability that enables work or provides a service. ' +
+            'Use for what the system can do, rather than an individual action (Task) or a desired outcome (Goal). ' +
+            'Always WHAT; not a Sustainability Capability.',
+        acceptsText: true
+    },
     {
         id: ModelTypes.HARD_GOAL,
         label: 'Hard Goal',
-        description: 'WHAT or WHY dimension; supply args.dimension as WHAT or WHY. May have so-that links to soft goals.',
+        description:
+            'A desired non-sustainability outcome with a clear, verifiable success condition. ' +
+            'Use Hard Sustainability Goal instead for a specific, measurable environmental condition. ' +
+            'Can be WHAT or WHY; supply args.dimension as WHAT or WHY.',
         acceptsText: true
     },
     {
         id: ModelTypes.SOFT_GOAL,
         label: 'Soft Goal',
-        description: 'WHAT or WHY dimension; supply args.dimension as WHAT or WHY.',
+        description:
+            'A desired non-sustainability outcome expressed qualitatively, ' +
+            'where achievement depends on judgment rather than a precise metric. ' +
+            'Use Soft Sustainability Goal for a qualitative environmental aspiration. ' +
+            'Can be WHAT or WHY; set args.dimension accordingly.',
         acceptsText: true
     },
     {
         id: ModelTypes.HARD_SUSTAINABILITY_GOAL,
         label: 'Hard Sustainability Goal',
-        description: 'WHAT or WHY dimension; supply args.dimension as WHAT or WHY. Integrates exactly one Sustainability Capability and may support UN SDG targets.',
+        description:
+            'A specific, measurable environmental condition or state with quantifiable success criteria ' +
+            '(for example, reduce carbon emissions by 15% annually). ' +
+            'Choose this over Hard Goal for measurable environmental outcomes. ' +
+            'Can be WHAT or WHY; supply args.dimension as WHAT or WHY. ' +
+            'Must integrate exactly one Sustainability Capability and may support UN SDG targets.',
         acceptsText: true
     },
     {
         id: ModelTypes.SOFT_SUSTAINABILITY_GOAL,
         label: 'Soft Sustainability Goal',
-        description: 'WHAT or WHY dimension; supply args.dimension as WHAT or WHY. May contribute to itself or another soft sustainability goal.',
+        description:
+            'A desirable environmental condition or state without precise metrics, whose achievement is judged qualitatively ' +
+            '(for example, healthier ecosystems). ' +
+            'Choose this over Soft Goal for environmental aspirations. ' +
+            'Can be WHAT or WHY; supply args.dimension as WHAT or WHY. ' +
+            'May contribute to itself or another soft sustainability goal.',
         acceptsText: true
     },
     {
         id: ModelTypes.UN_SDG,
         label: 'UN Sustainable Development Goal',
-        description: 'Aggregates UN Sustainable Development Goal targets.'
+        description:
+            'One of the 17 official United Nations Sustainable Development Goals. ' +
+            'Use only when the story is explicitly aligned to a named UN SDG. ' +
+            'It contains the specific UN SDG targets used to assess alignment.'
     },
     {
         id: ModelTypes.UN_SDG_TARGET,
         label: 'UN Sustainable Development Goal Target',
-        description: 'Has a Strong, Moderate, or Indirect level; supply args.level to choose the level.'
+        description:
+            'A specific official target belonging to a UN Sustainable Development Goal. ' +
+            'Use it to identify the intended sustainability outcome. ' +
+            'Set args.level to Strong (direct measurable impact), Moderate (indirect benefit), or Indirect (peripheral support).'
     },
     {
         id: ModelTypes.SUSTAINABILITY_CAPABILITY,
         label: 'Sustainability Capability',
-        description: 'Can integrate hard or soft sustainability goals.'
+        description:
+            'A concrete additional system function that refines a sustainability goal ' +
+            'to address an SDG target or close an identified alignment gap ' +
+            '(for example, monitoring and reporting renewable-energy adoption). ' +
+            'It is distinct from, and does not replace, a regular Capability.'
     }
 ];
 

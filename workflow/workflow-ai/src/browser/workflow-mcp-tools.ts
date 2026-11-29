@@ -40,12 +40,15 @@ const workflowMcpToolNames = [
 export const WORKFLOW_MCP_TOOL_REFERENCES = `## GLSP MCP tools
 Use these tools to inspect and modify the open workflow diagram. Inspect the current model before editing,
 and use only these MCP tools for diagram changes (do not use legacy diagram functions or emit commands as text).
+Choose node types by meaning: Role is the stakeholder/actor (WHO); Task is a concrete action or activity;
+Capability is a system ability or function (WHAT); Goal is an intended outcome. For sustainability outcomes,
+use Hard_Sustainability_Goal for a specific, measurable environmental condition with quantifiable success
+criteria, and Soft_Sustainability_Goal for a qualitative environmental aspiration without precise metrics.
+Use Sustainability_Capability for an additional sustainability-specific system function that refines
+a sustainability goal; it is distinct from, and not a substitute for, Capability. Use Hard_Goal and Soft_Goal for
+non-sustainability outcomes. Use UN goal and target nodes only for alignment to official UN SDGs and targets.
 For create-nodes, pass nodes with elementTypeId, position: { x, y }, and optional text and args fields.
 Use text for the editable name of a named node; use args.dimension for dimensions and args.level for a UN SDG target.
-When a concept is explicitly about sustainability, prefer Hard_Sustainability_Goal or
-Soft_Sustainability_Goal over Hard_Goal or Soft_Goal. Use UNSustainable_Development_Goal and its
-target type when the request specifically refers to the UN Sustainable Development Goals. Keep
-generic node types for concepts that are not sustainability-related.
 For create-edges, pass edges with elementTypeId, sourceElementId, and targetElementId.
 Use the exact relationship ID compatible with the ordered source and target types: Hard_Sustainability_Goal
 to Soft_Sustainability_Goal uses contributes_to_soft_sustainability_goal. so_that_task connects a

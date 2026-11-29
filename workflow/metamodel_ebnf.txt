@@ -7,24 +7,24 @@ model               = { role } , { task } , { capability } ,
 
 ------------------- Core WHO / WHAT / WHY -------------------
 
-role                 = "Role" , name , dimension_who ,
+role                 = "Role" , name , dimension_who , (* stakeholder or actor: the WHO *)
                         { wants_task } , { wants_capability } , { wants_goal } ;
 
-task                 = "Task" , name , dimension_what_why ,
+task                 = "Task" , name , dimension_what_why , (* concrete action or activity *)
                         { so_that_task } ,
                         { contributes_to_goal } ;
 
-capability           = "Capability" , name , dimension_what ,
+capability           = "Capability" , name , dimension_what , (* system ability or function: the WHAT *)
                         { so_that_task } , { contributes_to_goal } ;
 
 ------------------- Goal hierarchy (abstract) -------------------
 
 goal                 = hard_goal | soft_goal | domain_sustainability_goal ;
 
-hard_goal            = "Hard_Goal" , name , dimension_what_why ,
+hard_goal            = "Hard_Goal" , name , dimension_what_why , (* non-sustainability outcome with a clear, verifiable success condition *)
                         { so_that_soft_goal } ;
 
-soft_goal            = "Soft_Goal" , name , dimension_what_why ;
+soft_goal            = "Soft_Goal" , name , dimension_what_why ; (* non-sustainability qualitative outcome judged subjectively *)
 
 ------------------- Sustainability goal hierarchy -------------------
 
@@ -32,13 +32,13 @@ domain_sustainability_goal
                      = hard_sustainability_goal | soft_sustainability_goal ;
 
 hard_sustainability_goal
-                     = "Hard_Sustainability_Goal" , name , dimension_what_why ,
+                     = "Hard_Sustainability_Goal" , name , dimension_what_why , (* measurable environmental condition with quantifiable success criteria *)
                        { contributes_to_soft_sustainability_goal } ,
                        integrates_one_capability ,     (* multiplicity 1..1 *)
                        { supports_target } ;
 
 soft_sustainability_goal
-                     = "Soft_Sustainability_Goal" , name , dimension_what_why ,
+                     = "Soft_Sustainability_Goal" , name , dimension_what_why , (* desirable environmental condition without precise metrics; judged qualitatively *)
                        { contributes_to_soft_sustainability_goal } , (* incl. reflexive *)
                        { integrates_capability } ,
                        { supports_target } ;
@@ -46,13 +46,13 @@ soft_sustainability_goal
 ------------------- UN SDG side -------------------
 
 un_sustainable_development_goal
-                     = "UNSustainable_Development_Goal" ,
+                     = "UNSustainable_Development_Goal" , (* one of the 17 official UN SDGs *)
                        { un_sdg_target } ;             (* aggregation: whole contains parts *)
 
-un_sdg_target        = "UNSustainable_Development_Goal_Target" , level ;
+un_sdg_target        = "UNSustainable_Development_Goal_Target" , level ; (* specific official target and qualitative alignment strength *)
 
 sustainability_capability
-                     = "Sustainability_Capability" ,
+                     = "Sustainability_Capability" , (* additional, distinct system function refining a sustainability goal against an SDG target *)
                        { integrates_domain_goal } ;
 
 ===================== RELATIONSHIPS =====================
