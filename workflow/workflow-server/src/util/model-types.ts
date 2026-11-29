@@ -103,8 +103,8 @@ export namespace ModelTypes {
         {
             id: SO_THAT_TASK,
             label: 'So That Task',
-            description: 'Capability to Task (0..n to 0..n).',
-            sourceTypes: [CAPABILITY],
+            description: 'Capability or Task to Task (0..n to 0..n); reflexive Task links are allowed.',
+            sourceTypes: [CAPABILITY, TASK_ENTITY],
             targetTypes: [TASK_ENTITY]
         },
         {

@@ -49,8 +49,8 @@ the request specifically refers to the UN Sustainable Development Goals. Keep ge
 for concepts that are not sustainability-related.
 For create-edges, pass edges with elementTypeId, sourceElementId, and targetElementId.
 Use the exact relationship ID compatible with the ordered source and target types: Hard_Sustainability_Goal
-to Soft_Sustainability_Goal uses contributes_to_soft_sustainability_goal. so_that_task is only for
-Capability to Task. Do not substitute a relation because its label sounds similar.
+to Soft_Sustainability_Goal uses contributes_to_soft_sustainability_goal. so_that_task connects a
+Capability or Task to a Task, including a Task to itself. Do not substitute a relation because its label sounds similar.
 Use element-types to confirm type IDs and endpoint compatibility. Use the IDs returned by create-nodes
 when creating edges; do not substitute labels or invent IDs. Check each tool result for errors before continuing,
 and validate significant changes.

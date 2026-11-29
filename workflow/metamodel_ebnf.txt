@@ -8,9 +8,10 @@ model               = { role } , { task } , { capability } ,
 ------------------- Core WHO / WHAT / WHY -------------------
 
 role                 = "Role" , name , dimension_who ,
-                        { wants_task } , { wants_capability } ;
+                        { wants_task } , { wants_capability } , { wants_goal } ;
 
 task                 = "Task" , name , dimension_what_why ,
+                        { so_that_task } ,
                         { contributes_to_goal } ;
 
 capability           = "Capability" , name , dimension_what ,
@@ -58,8 +59,9 @@ sustainability_capability
 
 wants_task            = card_1_n , "wants/wants_to/needs/can/would_like" , card_0_n , task ;
 wants_capability       = card_1_n , "wants/wants_to/needs/can/would_like" , card_0_n , capability ;
+wants_goal             = card_1_n , "wants/wants_to/needs/can/would_like" , card_0_n , goal ;
 
-so_that_task           = card_0_n , "so_that" , card_0_n , task ;               (* Capability -> Task *)
+so_that_task           = card_0_n , "so_that" , card_0_n , task ;               (* Capability/Task -> Task, including reflexive Task links *)
 contributes_to_goal    = card_0_n , "so_that/contributes_to" , card_0_n , goal ; (* Task/Capability -> Goal *)
 so_that_soft_goal      = card_0_n , "so_that" , card_0_n , soft_goal ;          (* Hard_Goal -> Soft_Goal *)
 
