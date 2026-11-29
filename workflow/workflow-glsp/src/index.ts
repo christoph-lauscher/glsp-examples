@@ -13,9 +13,6 @@
  *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  ********************************************************************************/
-export * from './direct-task-editing/direct-task-editor';
-export * from './direct-task-editing/task-editor-module';
-export * from './model';
 export * from './workflow-diagram-module';
 export * from './workflow-snapper';
 export * from './workflow-startup';

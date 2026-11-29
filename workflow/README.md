@@ -66,8 +66,8 @@ Here you can choose between four different launch configurations:
     This config launches the Theia browser backend application but does not start the GLSP server as embedded process.
     It expects that the GLSP Server process is already running and has been started externally with the `Launch Workflow GLSP Server` config.
 -   `Launch Theia Frontend`<br>
-    Launches a Google chrome instance, opens the Theia browser application at `http://localhost:3000` and will automatically open an example workspace that contains a `example.wf` file.
-    Double-click the file in the `Explorer` to open it with the `Workflow Diagram Editor`.
+    Launches a Google Chrome instance and opens the Theia browser application at `http://localhost:3000`.
+    The application opens `workspace/empty.wf` in the workflow diagram editor and activates AI chat on startup.
 -   `Launch Workflow GLSP Server`<br>
     This config can be used to manually launch the TaskList GLSP Server node process. Breakpoints in the source files of the `workflow-server` package will be picked up. In order to use this config, the Theia application backend has to be launched in External server mode (see `Launch Workflow Theia Backend (External GLSP Server)`).
 

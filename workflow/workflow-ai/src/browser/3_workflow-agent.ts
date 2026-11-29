@@ -27,24 +27,24 @@ import { WORKFLOW_MCP_TOOL_REFERENCES } from './workflow-mcp-tools';
 export const CLASSIFICATION_PROMPT = {
     id: 'workflow-classification-prompt',
     template: `
-Classify a user request targeted at an AI assistant for workflow diagrams to determine if answering the user request necessitates providing the AI assistant with the current diagram, accompanying documentation, and code 
+Classify whether a user request about the workflow metamodel needs the current diagram or accompanying documentation.
 
 # Categories
 
 ## Workflow diagrams
-Workflow diagrams consists of manual and automated task nodes, decision nodes, fork nodes and edges connect nodes. Task nodes have a label. More detailed information on tasks, conditions, etc. is defined in the accompanying documentation. The logic of each node is implemented in manually written code that is located alongside the diagram file.
+Workflow diagrams contain Role, Task, Capability, Hard Goal, Soft Goal, sustainability goal,
+Sustainability Capability, UN Sustainable Development Goal, and UN target nodes connected by
+typed relationships. Use the current diagram when the request creates, changes, or asks about its
+elements, relationships, dimensions, validation, or layout.
 
 ## Documentation
-Each diagram has an accompanying documentation, which is a markdown files, providing explanations about the used terminology, the overall goal and domain of this workflow, details about the respective steps, such as parameters, etc.
-
-## Code
-The code is located in separate files alongside the diagram. There is a function for each automated task node located in a file that is named <task-label>.task. These functions are implemented with a textual domain-specific language.
+Use documentation when the request asks about the workflow metamodel, its terminology, or project guidance.
 
 # Steps
 
-1. Analyze the user request to determine if it involves understanding, modifying, or generating a workflow diagram.
-2. Identify if the current diagram, the documentation, or the code is necessary to fulfill the request.
-3. Identify any optional search terms or the code file that might help refine or aid the request processing.
+1. Determine whether the request concerns the current diagram, documentation, or neither.
+2. Select exactly one context category.
+3. Include useful search terms, or an empty string if none are needed.
 4. Provide a clear rationale for your classification based on the analysis above.
 
 # Output Format
@@ -53,22 +53,23 @@ Provide the result in the following JSON format without wrapping it in code bloc
 \`\`\`json
 {
   "rationale": "Your reasoning for the classification here.",
-  "requiredContext": [ "diagram", "documentation", "code", "other" ],
-  "searchTerms": "Optional search terms, code file names, or null if not applicable."
+  "userRequestClass": "diagram",
+  "searchTerms": "Optional search terms, or an empty string."
 }
 \`\`\`
 
 # Notes
 
-- Focus on understanding the nature of the request to decide which context is actually required.
-- If the request is vague, prioritize providing the current diagram.
-- Search terms are optional and should only be included if they add value to processing the request.
+- Set "userRequestClass" to exactly one of "diagram", "documentation", or "other".
+- Use "diagram" for requests about the open model and "documentation" for project/metamodel explanations.
+- Use "other" when neither context is needed.
+- If a request is ambiguous but could refer to the open model, choose "diagram".
 `
 };
 
 const Classification = z.object({
     rationale: z.string(),
-    userRequestClass: z.enum(['diagram', 'documentation', 'code', 'other']),
+    userRequestClass: z.enum(['diagram', 'documentation', 'other']),
     searchTerms: z.string()
 });
 export type Classification = z.infer<typeof Classification>;
@@ -257,9 +258,6 @@ export class WorkflowAgent3 extends AbstractStreamParsingChatAgent {
         }
         if (classification.userRequestClass.includes('documentation')) {
             context += `\n## Documentation\n${(await this.documentationProvider.getDocumentation()).content}\n`;
-        }
-        if (classification.userRequestClass.includes('code')) {
-            context += '\n## Code map\nopenCan()\nenableLed()\nheatPump()\n';
         }
         return context;
     }

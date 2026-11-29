@@ -44,7 +44,6 @@ import {
     initializeDiagramContainer,
     overrideModelElement
 } from '@eclipse-glsp/client';
-import 'balloon-css/balloon.min.css';
 import { Container } from 'inversify';
 import 'sprotty/css/edit-label.css';
 import '../css/diagram.css';

@@ -15,42 +15,15 @@
  ********************************************************************************/
 import {
     CreateNodeOperation,
-    GCompartment,
     GModelCreateNodeOperationHandler,
-    GModelElement,
-    ModelState,
     Point
 } from '@eclipse-glsp/server';
-import { inject, injectable } from 'inversify';
-import { Category } from '../graph-extension';
-import { ModelTypes } from '../util/model-types';
+import { injectable } from 'inversify';
 import { GridSnapper } from './grid-snapper';
 
 @injectable()
 export abstract class CreateWorkflowNodeOperationHandler extends GModelCreateNodeOperationHandler {
-    @inject(ModelState)
-    protected override modelState: ModelState;
-
     override getLocation(operation: CreateNodeOperation): Point | undefined {
         return GridSnapper.snap(operation.location);
-    }
-
-    override getContainer(operation: CreateNodeOperation): GModelElement | undefined {
-        const container = super.getContainer(operation);
-
-        if (container instanceof Category) {
-            const structComp = this.getCategoryCompartment(container);
-            if (structComp) {
-                return structComp;
-            }
-        }
-        return container;
-    }
-
-    getCategoryCompartment(category: Category): GCompartment | undefined {
-        return category.children
-            .filter(child => child instanceof GCompartment)
-            .map(child => child as GCompartment)
-            .find(comp => ModelTypes.STRUCTURE === comp.type);
     }
 }

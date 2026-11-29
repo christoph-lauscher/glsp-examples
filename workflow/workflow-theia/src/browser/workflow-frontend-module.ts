@@ -27,8 +27,6 @@ import { WorkflowDiagramConfiguration } from './diagram/workflow-diagram-configu
 import { WorkflowDiagramReadonlyViewContribution } from './diagram/workflow-diagram-readonly-view';
 import { WorkflowDiagramKeybindingContext, WorkflowKeybindingContribution } from './diagram/workflow-keybinding-contribution';
 import { WorkflowNavigationCommandContribution, WorkflowNavigationMenuContribution } from './diagram/workflow-navigation-context-menu';
-import { WorkflowTaskEditCommandContribution, WorkflowTaskEditMenuContribution } from './diagram/workflow-task-editing-context-menu';
-import { ExampleNavigationCommandContribution } from './external-navigation-example/external-navigation-example';
 import { WorkflowGLSPClientContribution } from './workflow-glsp-client-contribution';
 import { WorkflowDiagramWidget } from './workflow-widget';
 
@@ -42,15 +40,10 @@ export class WorkflowTheiaFrontendModule extends GLSPTheiaFrontendModule {
 
     override configure(context: ContainerContext): void {
         // Custom workflow commands and menus
-        context.bind(CommandContribution).to(WorkflowTaskEditCommandContribution);
-        context.bind(MenuContribution).to(WorkflowTaskEditMenuContribution);
         context.bind(CommandContribution).to(WorkflowNavigationCommandContribution);
         context.bind(MenuContribution).to(WorkflowNavigationMenuContribution);
         context.bind(KeybindingContext).to(WorkflowDiagramKeybindingContext);
         context.bind(KeybindingContribution).to(WorkflowKeybindingContribution);
-
-        // Example for a command that navigates to an element in a diagram with a query resolved by the server
-        context.bind(CommandContribution).to(ExampleNavigationCommandContribution).inSingletonScope();
 
         // Readonly workflow diagram view
         context.bind(WorkflowDiagramReadonlyViewContribution).toSelf().inSingletonScope();
