@@ -40,6 +40,12 @@ const workflowMcpToolNames = [
 export const WORKFLOW_MCP_TOOL_REFERENCES = `## GLSP MCP tools
 Use these tools to inspect and modify the open workflow diagram. Inspect the current model before editing,
 and use only these MCP tools for diagram changes (do not use legacy diagram functions or emit commands as text).
+Before editing, inspect the diagram and run validate-diagram. Compare the requested outcome with the model
+to identify missing nodes and relationships, and add the missing elements needed to fulfill the request.
+Ensure every node is connected to the rest of the diagram through meaningful, valid relationships; do not
+leave isolated nodes or add arbitrary links just to connect them. After editing, run validate-diagram,
+review its validation messages, and fix relevant errors or warnings before finishing. If the metamodel
+prevents a meaningful connection or a validation issue cannot be resolved, explain that limitation.
 Choose node types by meaning: Role is the stakeholder/actor (WHO); Task is a concrete action or activity;
 Capability is a system ability or function (WHAT); Goal is an intended outcome. For sustainability outcomes,
 use Hard_Sustainability_Goal for a specific, measurable environmental condition with quantifiable success
