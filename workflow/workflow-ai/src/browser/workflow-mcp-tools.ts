@@ -46,6 +46,12 @@ Ensure every node is connected to the rest of the diagram through meaningful, va
 leave isolated nodes or add arbitrary links just to connect them. After editing, run validate-diagram,
 review its validation messages, and fix relevant errors or warnings before finishing. If the metamodel
 prevents a meaningful connection or a validation issue cannot be resolved, explain that limitation.
+Treat validation errors as issues to resolve, not just report: inspect the affected nodes and edges,
+check their types, directions, and multiplicities, then correct the model yourself. When an existing
+node type makes the intended relationship invalid, choose a different node type only if it better
+matches the element's meaning, then recreate the valid relationships. Re-run validation after each
+set of corrections and continue until the relevant errors are resolved or no semantically valid fix
+exists.
 Choose node types by meaning: Role is the stakeholder/actor (WHO); Task is a concrete action or activity;
 Capability is a system ability or function (WHAT); Goal is an intended outcome. For sustainability outcomes,
 use Hard_Sustainability_Goal for a specific, measurable environmental condition with quantifiable success
@@ -53,6 +59,12 @@ criteria, and Soft_Sustainability_Goal for a qualitative environmental aspiratio
 Use Sustainability_Capability for an additional sustainability-specific system function that refines
 a sustainability goal; it is distinct from, and not a substitute for, Capability. Use Hard_Goal and Soft_Goal for
 non-sustainability outcomes. Use UN goal and target nodes only for alignment to official UN SDGs and targets.
+Infer UN alignment from the requested outcome or context: when it meaningfully aligns with an official
+SDG, add the relevant UN Sustainable Development Goal and, when a specific official target applies,
+its UN target node, then connect them with the valid containment and support relationships. Do not
+invent an SDG or target when the alignment is unclear. Likewise, infer and add a Sustainability_Capability
+when the model describes an additional sustainability-specific system function that refines a
+sustainability goal; connect it using valid relationships and only when supported by the model's meaning.
 For create-nodes, pass nodes with elementTypeId, position: { x, y }, and optional text and args fields.
 Use text for the editable name of a named node; use args.dimension for dimensions and args.level for a UN SDG target.
 For create-edges, pass edges with elementTypeId, sourceElementId, and targetElementId.
