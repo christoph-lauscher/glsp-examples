@@ -142,6 +142,12 @@ export class CreateWantsCapabilityHandler extends CreateMetamodelEdgeHandler {
 }
 
 @injectable()
+export class CreateWantsGoalHandler extends CreateMetamodelEdgeHandler {
+    readonly relationType = ModelTypes.WANTS_GOAL;
+    label = 'wants';
+}
+
+@injectable()
 export class CreateSoThatTaskHandler extends CreateMetamodelEdgeHandler {
     readonly relationType = ModelTypes.SO_THAT_TASK;
     label = 'so_that';

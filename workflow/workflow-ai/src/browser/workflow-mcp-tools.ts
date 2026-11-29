@@ -56,7 +56,8 @@ non-sustainability outcomes. Use UN goal and target nodes only for alignment to 
 For create-nodes, pass nodes with elementTypeId, position: { x, y }, and optional text and args fields.
 Use text for the editable name of a named node; use args.dimension for dimensions and args.level for a UN SDG target.
 For create-edges, pass edges with elementTypeId, sourceElementId, and targetElementId.
-Use the exact relationship ID compatible with the ordered source and target types: Hard_Sustainability_Goal
+Role-to-Goal links use wants_goal. Use the exact relationship ID compatible with the ordered source
+and target types: Hard_Sustainability_Goal
 to Soft_Sustainability_Goal uses contributes_to_soft_sustainability_goal. so_that_task connects a
 Capability or Task to a Task, including a Task to itself. Do not substitute a relation because its label sounds similar.
 Use element-types to confirm type IDs and endpoint compatibility. Use the IDs returned by create-nodes

@@ -44,6 +44,7 @@ import {
     CreateSoThatTaskHandler,
     CreateSupportsTargetHandler,
     CreateWantsCapabilityHandler,
+    CreateWantsGoalHandler,
     CreateWantsTaskHandler
 } from './handler/create-metamodel-element-handlers';
 import { WorkflowLabelEditValidator } from './labeledit/workflow-label-edit-validator';
@@ -79,6 +80,7 @@ export class WorkflowDiagramModule extends GModelDiagramModule {
         binding.add(CreateMetamodelNodeHandler);
         binding.add(CreateWantsTaskHandler);
         binding.add(CreateWantsCapabilityHandler);
+        binding.add(CreateWantsGoalHandler);
         binding.add(CreateSoThatTaskHandler);
         binding.add(CreateContributesToGoalHandler);
         binding.add(CreateSoThatSoftGoalHandler);

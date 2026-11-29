@@ -1,7 +1,7 @@
 ===================== METAMODEL GRAMMAR (EBNF) =====================
 
 model               = { role } , { task } , { capability } ,
-                       { goal } , { domain_sustainability_goal } ,
+                       { goal } ,
                        un_sustainable_development_goal ,
                        { sustainability_capability } ;
 
@@ -34,13 +34,12 @@ domain_sustainability_goal
 hard_sustainability_goal
                      = "Hard_Sustainability_Goal" , name , dimension_what_why , (* measurable environmental condition with quantifiable success criteria *)
                        { contributes_to_soft_sustainability_goal } ,
-                       integrates_one_capability ,     (* multiplicity 1..1 *)
+                       { integrates_capability } ,      (* 0..n capabilities *)
                        { supports_target } ;
 
 soft_sustainability_goal
                      = "Soft_Sustainability_Goal" , name , dimension_what_why , (* desirable environmental condition without precise metrics; judged qualitatively *)
                        { contributes_to_soft_sustainability_goal } , (* incl. reflexive *)
-                       { integrates_capability } ,
                        { supports_target } ;
 
 ------------------- UN SDG side -------------------
@@ -71,9 +70,9 @@ contributes_to_soft_sustainability_goal
 supports_target        = card_0_n , "supports" , card_0_n , un_sdg_target ;
 
 integrates_domain_goal  = card_0_n , "integrates" , card_0_n , domain_sustainability_goal ;
-integrates_capability   = card_0_n , "integrates" , card_0_n , sustainability_capability ;
-integrates_one_capability
-                     = card_1_1 , "integrates" , card_0_n , sustainability_capability ;
+integrates_capability   = card_1_1 , "integrates" , card_0_n , sustainability_capability ;
+                     (* each Sustainability_Capability has exactly one Hard_Sustainability_Goal;
+                        each Hard_Sustainability_Goal may integrate 0..n capabilities *)
 
 ===================== PRIMITIVES =====================
 

@@ -45,41 +45,56 @@ export class WorkflowModelValidator extends AbstractModelValidator {
             return [];
         }
 
-        if (element.type === ModelTypes.HARD_SUSTAINABILITY_GOAL) {
+        const markers: Marker[] = [];
+        if (element.type === ModelTypes.TASK_ENTITY) {
+            markers.push(...this.requireIncomingRelationship(element, ModelTypes.WANTS_TASK, 'Role'));
+        } else if (element.type === ModelTypes.CAPABILITY) {
+            markers.push(...this.requireIncomingRelationship(element, ModelTypes.WANTS_CAPABILITY, 'Role'));
+        } else if (
+            element.type === ModelTypes.HARD_GOAL ||
+            element.type === ModelTypes.SOFT_GOAL ||
+            element.type === ModelTypes.HARD_SUSTAINABILITY_GOAL ||
+            element.type === ModelTypes.SOFT_SUSTAINABILITY_GOAL
+        ) {
+            markers.push(...this.requireIncomingRelationship(element, ModelTypes.WANTS_GOAL, 'Role'));
+        } else if (element.type === ModelTypes.UN_SDG_TARGET) {
+            markers.push(...this.requireIncomingRelationship(element, ModelTypes.CONTAINS_TARGET, 'UN Sustainable Development Goal'));
+        } else if (element.type === ModelTypes.SUSTAINABILITY_CAPABILITY) {
             const integrationCount = this.modelState.index
-                .getOutgoingEdges(element)
+                .getIncomingEdges(element)
                 .filter(edge => edge.type === ModelTypes.INTEGRATES_CAPABILITY).length;
             if (integrationCount !== 1) {
-                return [
-                    {
-                        kind: MarkerKind.ERROR,
-                        description: `A Hard Sustainability Goal must integrate exactly one Sustainability Capability (found ${integrationCount}).`,
-                        elementId: element.id,
-                        label: 'Invalid capability integration count'
-                    }
-                ];
+                markers.push({
+                    kind: MarkerKind.ERROR,
+                    description:
+                        'A Sustainability Capability must be integrated by exactly one Hard Sustainability Goal ' +
+                        `(found ${integrationCount}).`,
+                    elementId: element.id,
+                    label: 'Invalid sustainability goal integration count'
+                });
             }
         }
-        if (element.type === ModelTypes.ROLE) {
-            const outgoingTypes = this.modelState.index.getOutgoingEdges(element).map(edge => edge.type);
-            return [
-                ...this.missingRoleRelationship(outgoingTypes, ModelTypes.WANTS_TASK, 'Task', element.id),
-                ...this.missingRoleRelationship(outgoingTypes, ModelTypes.WANTS_CAPABILITY, 'Capability', element.id)
-            ];
-        }
-        return [];
+
+        return markers;
     }
 
-    protected missingRoleRelationship(edgeTypes: string[], relationType: string, label: string, elementId: string): Marker[] {
-        if (edgeTypes.includes(relationType)) {
+    protected requireIncomingRelationship(
+        element: MetamodelNode,
+        relationType: string,
+        sourceLabel: string
+    ): Marker[] {
+        const hasRelationship = this.modelState.index
+            .getIncomingEdges(element)
+            .some(edge => edge.type === relationType);
+        if (hasRelationship) {
             return [];
         }
         return [
             {
                 kind: MarkerKind.ERROR,
-                description: `A Role must be connected to at least one ${label}.`,
-                elementId,
-                label: `Missing ${label} relationship`
+                description: `A ${element.type.replace(/_/g, ' ')} must be connected to at least one ${sourceLabel}.`,
+                elementId: element.id,
+                label: `Missing ${sourceLabel} relationship`
             }
         ];
     }

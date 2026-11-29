@@ -24,8 +24,8 @@ const NODE_TYPE_ENTRIES: ElementTypeEntry[] = [
         id: ModelTypes.ROLE,
         label: 'Role',
         description:
-            'The WHO: a stakeholder or actor whose perspective the story represents, ' +
-            'such as an end user, system administrator, or sustainability expert.',
+            'The WHO: a stakeholder or actor whose perspective the story represents, such as an end user, ' +
+            'system administrator, or sustainability expert. Each Task, Capability, and Goal must have a wants link from a Role.',
         acceptsText: true
     },
     {

@@ -38,7 +38,8 @@ use their editable label as name. Role has dimension WHO, Capability has dimensi
 Task has dimension WHAT or WHY, and goal nodes have dimension WHAT or WHY. A UN SDG target
 has level Strong, Moderate, or Indirect; pass args.level when creating one.
 
-Use the relationship types wants_task, wants_capability, so_that_task, contributes_to_goal,
+Use the relationship types wants_task, wants_capability, wants_goal, so_that_task,
+contributes_to_goal,
 so_that_soft_goal, contributes_to_soft_sustainability_goal, supports_target,
 integrates_domain_goal, integrates_capability, and contains_target. Use element-types
 to inspect their valid source and target types. A Hard_Sustainability_Goal must integrate

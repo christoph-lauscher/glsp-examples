@@ -50,6 +50,7 @@ export namespace ModelTypes {
 
     export const WANTS_TASK = 'wants_task';
     export const WANTS_CAPABILITY = 'wants_capability';
+    export const WANTS_GOAL = 'wants_goal';
     export const SO_THAT_TASK = 'so_that_task';
     export const CONTRIBUTES_TO_GOAL = 'contributes_to_goal';
     export const SO_THAT_SOFT_GOAL = 'so_that_soft_goal';
@@ -62,6 +63,7 @@ export namespace ModelTypes {
     export const METAMODEL_EDGE_TYPES = [
         WANTS_TASK,
         WANTS_CAPABILITY,
+        WANTS_GOAL,
         SO_THAT_TASK,
         CONTRIBUTES_TO_GOAL,
         SO_THAT_SOFT_GOAL,
@@ -99,6 +101,13 @@ export namespace ModelTypes {
             description: 'Role to Capability; predicate may be wants, wants_to, needs, can, or would_like (1..n to 0..n).',
             sourceTypes: [ROLE],
             targetTypes: [CAPABILITY]
+        },
+        {
+            id: WANTS_GOAL,
+            label: 'Wants Goal',
+            description: 'Role to a Goal; predicate may be wants, wants_to, needs, can, or would_like (1..n to 0..n).',
+            sourceTypes: [ROLE],
+            targetTypes: [HARD_GOAL, SOFT_GOAL, HARD_SUSTAINABILITY_GOAL, SOFT_SUSTAINABILITY_GOAL]
         },
         {
             id: SO_THAT_TASK,

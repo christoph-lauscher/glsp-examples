@@ -35,6 +35,7 @@ const METAMODEL_NODE_TYPES = [
 const METAMODEL_EDGE_TYPES = [
     'wants_task',
     'wants_capability',
+    'wants_goal',
     'so_that_task',
     'contributes_to_goal',
     'so_that_soft_goal',
