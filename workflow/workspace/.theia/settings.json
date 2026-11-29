@@ -1,5 +1,6 @@
 {
     "files.autoSave": "off",
     "workbench.iconTheme": "theia-file-icons",
-    "ai-features.AiEnable.enableAI": true
+    "ai-features.AiEnable.enableAI": true,
+    "ai-features.chat.defaultChatAgent": "Workflow1"
 }
