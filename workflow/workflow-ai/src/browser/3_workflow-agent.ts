@@ -82,7 +82,7 @@ export class ClassificationAgent implements Agent {
     languageModelRequirements: LanguageModelRequirement[] = [
         {
             purpose: 'classification',
-            identifier: 'openai/gpt-4o-2024-08-06'
+            identifier: 'openai/gpt-6-luna'
         }
     ];
     variables = [];
@@ -225,7 +225,7 @@ export class WorkflowAgent3 extends AbstractStreamParsingChatAgent {
     override languageModelRequirements: LanguageModelRequirement[] = [
         {
             purpose: 'chat',
-            identifier: 'openai/gpt-4o'
+            identifier: 'openai/gpt-6-luna'
         }
     ];
 

@@ -264,7 +264,7 @@ export class CommandChatAgent extends AbstractTextToModelParsingChatAgent<Parsed
             [
                 {
                     purpose: 'command',
-                    identifier: 'openai/gpt-4o'
+                    identifier: 'openai/gpt-6-luna'
                 }
             ],
             'command'

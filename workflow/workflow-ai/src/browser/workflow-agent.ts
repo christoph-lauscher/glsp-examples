@@ -36,11 +36,11 @@ export class WorkflowAgent extends AbstractStreamParsingChatAgent {
     override languageModelRequirements: LanguageModelRequirement[] = [
         {
             purpose: 'chat',
-            identifier: 'openai/gpt-4o'
+            identifier: 'openai/gpt-6-luna'
         },
         {
             purpose: 'workflow-fix',
-            identifier: 'openai/gpt-4o'
+            identifier: 'openai/gpt-6-luna'
         }
     ];
 

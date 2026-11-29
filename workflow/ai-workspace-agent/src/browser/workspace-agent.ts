@@ -34,7 +34,7 @@ export class WorkspaceAgent extends AbstractStreamParsingChatAgent implements Ch
     constructor() {
         super('Workspace', [{
             purpose: 'chat',
-            identifier: 'openai/gpt-4o',
+            identifier: 'openai/gpt-6-luna',
         }], 'chat');
         this.name = 'Workspace';
         this.description = 'This agent can access the users workspace, it can get a list of all available files and retrieve their content. \

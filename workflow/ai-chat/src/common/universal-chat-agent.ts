@@ -88,7 +88,7 @@ export class UniversalChatAgent extends AbstractStreamParsingChatAgent implement
    constructor() {
       super('Universal', [{
          purpose: 'chat',
-         identifier: 'openai/gpt-4o',
+         identifier: 'openai/gpt-6-luna',
       }], 'chat');
       this.name = 'Universal';
       this.description = 'This agent is designed to help software developers by providing concise and accurate '

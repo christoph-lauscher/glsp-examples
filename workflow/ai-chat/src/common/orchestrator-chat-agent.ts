@@ -73,7 +73,7 @@ export class OrchestratorChatAgent extends AbstractStreamParsingChatAgent implem
     constructor() {
         super(OrchestratorChatAgentId, [{
             purpose: 'agent-selection',
-            identifier: 'openai/gpt-4o',
+            identifier: 'openai/gpt-6-luna',
         }], 'agent-selection', 'codicon codicon-symbol-boolean');
         this.name = OrchestratorChatAgentId;
         this.description = 'This agent analyzes the user request against the description of all available chat agents and selects the best fitting agent to answer the request \

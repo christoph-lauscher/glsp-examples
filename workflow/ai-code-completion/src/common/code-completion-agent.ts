@@ -157,7 +157,7 @@ Only return the exact replacement for [[MARKER]] to complete the snippet.`
     languageModelRequirements: LanguageModelRequirement[] = [
         {
             purpose: 'code-completion',
-            identifier: 'openai/gpt-4o'
+            identifier: 'openai/gpt-6-luna'
         }
     ];
     readonly variables: string[] = [];

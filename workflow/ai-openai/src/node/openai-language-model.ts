@@ -73,7 +73,8 @@ export class OpenAiModel implements LanguageModel {
                 stream: true,
                 tools: tools,
                 tool_choice: 'auto',
-                ...request.settings
+                ...request.settings,
+                reasoning_effort: 'none'
             });
         } else {
             runner = openai.beta.chat.completions.stream({
@@ -171,9 +172,9 @@ export class OpenAiModel implements LanguageModel {
     }
 
     protected supportsStructuredOutput(): boolean {
-        // currently only the lastest 4o and 4o-mini models support structured output
+        // GPT-5.6 Luna and the latest 4o and 4o-mini models support structured output
         // see https://platform.openai.com/docs/guides/structured-outputs
-        return this.model === 'gpt-4o-2024-08-06' || this.model === 'gpt-4o-mini';
+        return this.model === 'gpt-6-luna' || this.model === 'gpt-4o-2024-08-06' || this.model === 'gpt-4o-mini';
     }
 
     protected async handleStructuredOutputRequest(openai: OpenAI, request: LanguageModelRequest): Promise<LanguageModelParsedResponse> {

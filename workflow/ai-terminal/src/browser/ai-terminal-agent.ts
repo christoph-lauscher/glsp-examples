@@ -114,7 +114,7 @@ recent-terminal-contents:
     languageModelRequirements: LanguageModelRequirement[] = [
         {
             purpose: 'suggest-terminal-commands',
-            identifier: 'openai/gpt-4o',
+            identifier: 'openai/gpt-6-luna',
         }
     ];
 
