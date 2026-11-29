@@ -91,63 +91,89 @@ export namespace ModelTypes {
         {
             id: WANTS_TASK,
             label: 'Wants Task',
-            description: 'Role to Task; predicate may be wants, wants_to, needs, can, or would_like (1..n to 0..n).',
+            description:
+                'Use when a Role wants, needs, can, or would like a concrete Task (an action or activity). ' +
+                'Direction: Role -> Task. Use wants_capability for a system ability and wants_goal for an intended outcome.',
             sourceTypes: [ROLE],
             targetTypes: [TASK_ENTITY]
         },
         {
             id: WANTS_CAPABILITY,
             label: 'Wants Capability',
-            description: 'Role to Capability; predicate may be wants, wants_to, needs, can, or would_like (1..n to 0..n).',
+            description:
+                'Use when a Role wants, needs, can, or would like a Capability (a system function or ability), ' +
+                'not a specific action or desired outcome. Direction: Role -> Capability.',
             sourceTypes: [ROLE],
             targetTypes: [CAPABILITY]
         },
         {
             id: WANTS_GOAL,
             label: 'Wants Goal',
-            description: 'Role to a Goal; predicate may be wants, wants_to, needs, can, or would_like (1..n to 0..n).',
+            description:
+                'Use when a Role wants, needs, can, or would like an intended outcome. Direction: Role -> Goal. ' +
+                'The target may be a Hard/Soft Goal or Hard/Soft Sustainability Goal; use wants_task for an action ' +
+                'and wants_capability for a system ability.',
             sourceTypes: [ROLE],
             targetTypes: [HARD_GOAL, SOFT_GOAL, HARD_SUSTAINABILITY_GOAL, SOFT_SUSTAINABILITY_GOAL]
         },
         {
             id: SO_THAT_TASK,
             label: 'So That Task',
-            description: 'Capability or Task to Task (0..n to 0..n); reflexive Task links are allowed.',
+            description:
+                'Use for a purpose/dependency link ending at a Task: a Capability or Task is used so that a Task ' +
+                'can be performed. Direction: Capability/Task -> Task. Task -> itself is allowed. ' +
+                'For a Task or Capability contributing to an outcome, use contributes_to_goal instead.',
             sourceTypes: [CAPABILITY, TASK_ENTITY],
             targetTypes: [TASK_ENTITY]
         },
         {
             id: CONTRIBUTES_TO_GOAL,
             label: 'Contributes To Goal',
-            description: 'Task or Capability to a hard, soft, or sustainability goal (0..n to 0..n).',
+            description:
+                'Use when a Task or regular Capability helps achieve an intended outcome. Direction: Task/Capability -> ' +
+                'Hard Goal, Soft Goal, Hard Sustainability Goal, or Soft Sustainability Goal. This is the relation ' +
+                'for task/capability-to-goal links; use contributes_to_soft_sustainability_goal only when the source ' +
+                'is itself a Hard or Soft Sustainability Goal.',
             sourceTypes: [TASK_ENTITY, CAPABILITY],
             targetTypes: [HARD_GOAL, SOFT_GOAL, HARD_SUSTAINABILITY_GOAL, SOFT_SUSTAINABILITY_GOAL]
         },
         {
             id: SO_THAT_SOFT_GOAL,
             label: 'So That Soft Goal',
-            description: 'Hard Goal to Soft Goal (0..n to 0..n).',
+            description:
+                'Use when achieving a non-sustainability Hard Goal helps achieve a non-sustainability Soft Goal. ' +
+                'Direction: Hard Goal -> Soft Goal. Do not use for sustainability goals or for Task/Capability sources.',
             sourceTypes: [HARD_GOAL],
             targetTypes: [SOFT_GOAL]
         },
         {
             id: CONTRIBUTES_TO_SOFT_SUSTAINABILITY_GOAL,
             label: 'Contributes To Soft Sustainability Goal',
-            description: 'Hard or soft sustainability goal to a soft sustainability goal; reflexive links are allowed (0..n).',
+            description:
+                'Use for an outcome-to-outcome contribution where the source is a Hard or Soft Sustainability Goal ' +
+                'and the target is a Soft Sustainability Goal. Direction: Hard/Soft Sustainability Goal -> Soft ' +
+                'Sustainability Goal. Self-links are allowed. For Task/Capability -> sustainability-goal links, ' +
+                'use contributes_to_goal instead.',
             sourceTypes: [HARD_SUSTAINABILITY_GOAL, SOFT_SUSTAINABILITY_GOAL],
             targetTypes: [SOFT_SUSTAINABILITY_GOAL]
         },
         {
             id: SUPPORTS_TARGET,
             label: 'Supports Target',
-            description: 'Hard or soft sustainability goal to a UN Sustainable Development Goal target (0..n).',
+            description:
+                'Use when a Hard or Soft Sustainability Goal supports a specific UN Sustainable Development Goal ' +
+                'Target. Direction: Sustainability Goal -> UN SDG Target. Connect the target to its UN SDG with ' +
+                'contains_target; do not link a sustainability goal directly to the UN SDG node.',
             sourceTypes: [HARD_SUSTAINABILITY_GOAL, SOFT_SUSTAINABILITY_GOAL],
             targetTypes: [UN_SDG_TARGET]
         },
         {
             id: INTEGRATES_DOMAIN_GOAL,
             label: 'Integrates Domain Goal',
-            description: 'Sustainability Capability to a hard or soft sustainability goal (0..n).',
+            description:
+                'Use for the reverse-direction domain-goal association: a Sustainability Capability is associated ' +
+                'with a Hard or Soft Sustainability Goal. Direction: Sustainability Capability -> Sustainability Goal. ' +
+                'Do not confuse with integrates_capability, which goes from a Hard Sustainability Goal to a Sustainability Capability.',
             sourceTypes: [SUSTAINABILITY_CAPABILITY],
             targetTypes: [HARD_SUSTAINABILITY_GOAL, SOFT_SUSTAINABILITY_GOAL]
         },
@@ -155,15 +181,20 @@ export namespace ModelTypes {
             id: INTEGRATES_CAPABILITY,
             label: 'Integrates Capability',
             description:
-                'Hard Sustainability Goal to Sustainability Capability. Each capability has exactly one ' +
-                'incoming integration; a hard goal may integrate 0..n capabilities.',
+                'Use when a Hard Sustainability Goal includes a distinct Sustainability Capability that refines ' +
+                'the goal. Direction: Hard Sustainability Goal -> Sustainability Capability. Each Sustainability ' +
+                'Capability must have exactly one incoming integrates_capability edge; a Hard Sustainability Goal ' +
+                'may integrate zero or more capabilities. This does not connect a goal to a regular Capability.',
             sourceTypes: [HARD_SUSTAINABILITY_GOAL],
             targetTypes: [SUSTAINABILITY_CAPABILITY]
         },
         {
             id: CONTAINS_TARGET,
             label: 'Contains Target',
-            description: 'UN Sustainable Development Goal aggregates its targets.',
+            description:
+                'Use to assign a UN Sustainable Development Goal Target to its parent UN Sustainable Development ' +
+                'Goal. Direction: UN SDG -> its Target. This is structural containment, not a claim that a workflow ' +
+                'goal supports the SDG; use supports_target from a sustainability goal to the Target.',
             sourceTypes: [UN_SDG],
             targetTypes: [UN_SDG_TARGET]
         }
