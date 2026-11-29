@@ -106,6 +106,13 @@ abstract class CreateMetamodelEdgeHandler extends GModelCreateEdgeOperationHandl
             throw new Error(`Invalid endpoints for '${this.relationType}': '${source.type}' -> '${target.type}'.`);
         }
         if (
+            this.modelState.index
+                .getAllEdges()
+                .some(edge => edge.type === this.relationType && edge.sourceId === source.id && edge.targetId === target.id)
+        ) {
+            throw new Error(`Duplicate '${this.relationType}' edge already exists from '${source.id}' to '${target.id}'.`);
+        }
+        if (
             this.relationType === ModelTypes.INTEGRATES_CAPABILITY &&
             source.type === ModelTypes.HARD_SUSTAINABILITY_GOAL &&
             this.modelState.index.getOutgoingEdges(source).some(edge => edge.type === ModelTypes.INTEGRATES_CAPABILITY)
