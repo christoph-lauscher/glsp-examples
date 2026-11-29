@@ -16,6 +16,7 @@
 import { ChatAgent } from '@theia/ai-chat/lib/common';
 import { Agent, AIVariableContribution, ToolProvider } from '@theia/ai-core/lib/common';
 import { CommandContribution, MenuContribution } from '@theia/core';
+import { FrontendApplicationContribution } from '@theia/core/lib/browser';
 import { ContainerModule } from '@theia/core/shared/inversify';
 import '../../src/browser/css/branding.css';
 import { WorkflowAgent1 } from './1_workflow-agent';
@@ -27,6 +28,7 @@ import { GetDocumentation, UpdateDocumentation } from './tools';
 import { WorkflowAgent } from './workflow-agent';
 import { WorkflowDiagramProvider } from './workflow-diagram-provider';
 import { WorkflowFixContribution } from './workflow-fix-contribution';
+import { WorkflowStartupContribution } from './workflow-startup-contribution';
 
 export default new ContainerModule(bind => {
     bind(WorkflowAgent).toSelf().inSingletonScope();
@@ -34,6 +36,8 @@ export default new ContainerModule(bind => {
     bind(ChatAgent).toService(WorkflowAgent);
 
     bind(WorkflowDiagramProvider).toSelf().inSingletonScope();
+    bind(WorkflowStartupContribution).toSelf().inSingletonScope();
+    bind(FrontendApplicationContribution).toService(WorkflowStartupContribution);
     bind(GetDocumentation).toSelf().inSingletonScope();
     bind(ToolProvider).toService(GetDocumentation);
     bind(ToolProvider).to(UpdateDocumentation);

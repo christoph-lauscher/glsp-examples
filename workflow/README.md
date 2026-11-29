@@ -40,7 +40,7 @@ yarn start
 ```
 
 This will launch the example in the browser on [localhost:3000](http://localhost:3000).
-Workflow AI agents use the GLSP MCP tools for diagram operations. Open a workflow diagram to start its MCP server; Theia registers the announced endpoint and makes its tools available to the agents.
+At startup, Theia opens `workspace/empty.wf` in the workflow diagram editor and activates the AI chat with `Workflow1` as the default agent. Workflow AI agents use the GLSP MCP tools for diagram operations; opening the diagram starts its MCP server and registers the announced endpoint with Theia.
 
 The diagram supports the node types `Role`, `Task`, `Capability`, `Hard_Goal`, `Soft_Goal`,
 `Hard_Sustainability_Goal`, `Soft_Sustainability_Goal`, `UNSustainable_Development_Goal`,
